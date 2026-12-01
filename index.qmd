@@ -1,0 +1,66 @@
+# Analyse du nombre d'espèces d'oursidés par biorégion
+
+blablabla lipsidium truc truc
+
+```{r}
+#| label: laod_project
+#| echo: false
+#| message: false
+## Installation des packages manquants ----
+pak::local_install_deps()
+
+## Chargement des packages et des fonctions R ----
+devtools::load_all()
+```
+
+```{r}
+#| label: data_load
+#| echo: false
+#| message: false
+
+path <- here::here("data", "wildfinder")
+
+# Création du repo
+dir.create(path, showWarnings = FALSE, recursive = TRUE)
+
+# Fichier 1
+filename <- "wildfinder-ecoregions_list.csv"
+dl_wildfinder_data(filename, path)
+
+# Fichier 2
+filename <- "wildfinder-ecoregions_species.csv"
+dl_wildfinder_data(filename, path)
+
+# Fichier 3
+filename <- "wildfinder-mammals_list.csv"
+dl_wildfinder_data(filename, path)
+
+df_eco_list <- read_df(path, "wildfinder-ecoregions_list.csv")
+df_eco_sp <- read_df(path, "wildfinder-ecoregions_species.csv")
+df_eco_mam <- read_df(path, "wildfinder-mammals_list.csv")
+
+```
+
+```{r}
+#| label: creation_figure
+#| echo: false
+#| message: false
+
+ursidae_per_region <- prep_data(
+  df_eco_list,
+  df_eco_sp,
+  df_eco_mam,
+  family = "Ursidae"
+)
+
+knitr::kable(ursidae_per_region)
+
+plot <- create_plot(
+  ursidae_per_region,
+  "species",
+  "necoregion",
+  "Ecorégion par espèces"
+)
+
+plot
+```

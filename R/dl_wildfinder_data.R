@@ -1,13 +1,14 @@
 #' dl_wildfinder_data
-#' 
+#'
 #' A function that download a file from the wlidfinder github repository
-#' 
+#'
 #' @param filename a `character` the name of the file to download
 #' @param path a `character` the path where to write the file
 
-
-dl_wildfinder_data <- function (filename, path = here::here("data", "wildfinder")) {
-
+dl_wildfinder_data <- function(
+  filename,
+  path = here::here("data", "wildfinder")
+) {
   base_url <- "https://raw.githubusercontent.com/rdatatoolbox/datarepo/main/data/wildfinder/"
 
   ## Build full URL ----
@@ -24,4 +25,3 @@ dl_wildfinder_data <- function (filename, path = here::here("data", "wildfinder"
   )
   return(invisible(NULL))
 }
-  

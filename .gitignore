@@ -1,0 +1,9 @@
+/.quarto/
+**/*.quarto_ipynb
+.Rbuildignore
+.vscode/
+index.html
+index_files/
+air.toml
+data/
+

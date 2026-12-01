@@ -11,4 +11,7 @@ Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Imports: 
     here,
-    utils
+    utils,
+    data.table
+Depends:
+    ggplot2
