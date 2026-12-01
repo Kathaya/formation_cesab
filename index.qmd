@@ -1,4 +1,4 @@
-# Analyse du nombre d'espèces d'oursidés par biorégion
+# Analyse du nombre d'espèces d'Ursidés par biorégion
 
 blablabla lipsidium truc truc
 
@@ -17,6 +17,7 @@ devtools::load_all()
 #| label: data_load
 #| echo: false
 #| message: false
+#| warning: false
 
 path <- here::here("data", "wildfinder")
 
@@ -42,9 +43,16 @@ df_eco_mam <- read_df(path, "wildfinder-mammals_list.csv")
 ```
 
 ```{r}
-#| label: creation_figure
+#| label: fig-test
 #| echo: false
+#| fig-cap: test de captation
+#| layout-ncol: 2
+#| fig-subcap: 
+#|     - "Tableau ursidae"
+#|     - "Plot ursidae"
+#| warning: false
 #| message: false
+
 
 ursidae_per_region <- prep_data(
   df_eco_list,
